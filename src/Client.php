@@ -49,7 +49,7 @@ final class Client
         return [$status, $responseHeaders, $content];
     }
 
-    private function request(string $method, string $path, array $query = [], ?array $body = null): array
+    private function request(string $method, string $path, array $query = [], array|object|null $body = null): array
     {
         $url = self::BASE . $path . ($query ? '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986) : '');
         $headers = ['Accept: application/json', 'Authorization: Bearer ' . $this->key];
@@ -103,6 +103,18 @@ final class Client
     public function guidelines(string $query, ?string $country = null): array
     {
         return $this->request('GET', '/guidelines', array_filter(['q' => $query, 'country' => $country], static fn($v) => $v !== null));
+    }
+
+    public function laboratory(string $id, array $inputs): array
+    {
+        self::slug($id);
+        return $this->request('POST', '/lab/' . $id, [], (object)$inputs);
+    }
+
+    public function imaging(string $id, array $inputs): array
+    {
+        self::slug($id);
+        return $this->request('POST', '/imaging/' . $id, [], (object)$inputs);
     }
 
     public function usage(): array { return $this->request('GET', '/usage'); }

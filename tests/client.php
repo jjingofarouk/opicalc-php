@@ -26,4 +26,14 @@ try { $failed->usage(); throw new RuntimeException('error missing'); }
 catch (OpiCalc\ApiException $e) {
     check($e->status === 429 && $e->apiCode === 'rate_limited' && $e->requestId === 'abc' && $e->retryAfter === '30', 'error metadata');
 }
+$client->laboratory('delta-check-rcv', ['previous_value' => 100, 'current_value' => 120]);
+check(str_ends_with($calls[3]['url'], '/lab/delta-check-rcv') && $calls[3]['method'] === 'POST', 'lab route');
+check(json_decode($calls[3]['body'], true)['previous_value'] === 100, 'lab body');
+$client->imaging('ellipsoid-volume', ['lengthMm' => 30, 'widthMm' => 20, 'depthMm' => 15]);
+check(str_ends_with($calls[4]['url'], '/imaging/ellipsoid-volume') && $calls[4]['method'] === 'POST', 'imaging route');
+check(json_decode($calls[4]['body'], true)['depthMm'] === 15, 'imaging body');
+foreach (['laboratory', 'imaging'] as $method) {
+    try { $client->$method('../secret', []); throw new RuntimeException('slug accepted'); }
+    catch (InvalidArgumentException $e) {}
+}
 echo "PHP client tests passed\n";

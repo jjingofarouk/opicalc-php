@@ -8,7 +8,7 @@ The Packagist listing is pending. Install directly from the public Git repositor
 
 ```sh
 composer config repositories.opicalc vcs https://github.com/jjingofarouk/opicalc-php
-composer require opicalc/opicalc:^1.0
+composer require opicalc/opicalc:^1.1
 ```
 
 After the package is listed on Packagist, `composer require opicalc/opicalc` will also work without a repository configuration.
@@ -23,6 +23,18 @@ $hits = $api->searchDrugs('amoxicillin');
 $pair = $api->interaction('warfarin', 'aspirin');
 $score = $api->compute('egfr-ckd-epi-2021', [
     'creatinine_mg_dl' => 1.2, 'age_years' => 58, 'sex' => 'female',
+]);
+```
+
+Supported laboratory and imaging calculations can also be called from the client.
+
+```php
+$rcv = $api->laboratory('delta-check-rcv', [
+    'previous_value' => 100, 'current_value' => 120,
+    'cva_percent' => 3, 'cvi_percent' => 5,
+]);
+$volume = $api->imaging('ellipsoid-volume', [
+    'lengthMm' => 30, 'widthMm' => 20, 'depthMm' => 15,
 ]);
 ```
 
