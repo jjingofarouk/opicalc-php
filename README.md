@@ -4,7 +4,14 @@ A dependency-free server-side PHP client for the OpiCalc Clinical & Drug API. Re
 
 ## Install
 
-Once listed on Packagist, run `composer require opicalc/opicalc`. Before listing, use the public repository directly through Composer's VCS repository support.
+The Packagist listing is pending. Install directly from the public Git repository in your application:
+
+```sh
+composer config repositories.opicalc vcs https://github.com/jjingofarouk/opicalc-php
+composer require opicalc/opicalc:^1.0
+```
+
+After the package is listed on Packagist, `composer require opicalc/opicalc` will also work without a repository configuration.
 
 Create a sandbox key in the [developer portal](https://www.opicalc.com/developers?utm_source=php_sdk&utm_medium=package_referral&utm_campaign=php_sdk#dashboard) and set `OPICALC_API_KEY` in the server environment.
 
