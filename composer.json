@@ -1,0 +1,12 @@
+{
+  "name": "opicalc/opicalc",
+  "description": "Server-side PHP client for the OpiCalc Clinical & Drug API",
+  "type": "library",
+  "license": "MIT",
+  "require": {"php": "^8.1", "ext-json": "*"},
+  "autoload": {"psr-4": {"OpiCalc\\": "src/"}},
+  "keywords": ["healthcare", "clinical", "drug-data", "api"],
+  "homepage": "https://www.opicalc.com/developers",
+  "support": {"email": "hello@opicalc.com", "docs": "https://www.opicalc.com/developers/docs"},
+  "scripts": {"test": "php tests/client.php"}
+}

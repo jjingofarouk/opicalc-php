@@ -1,0 +1,30 @@
+# OpiCalc PHP SDK
+
+A dependency-free server-side PHP client for the OpiCalc Clinical & Drug API. Requires PHP 8.1+, JSON and HTTPS stream support.
+
+## Install
+
+Once listed on Packagist, run `composer require opicalc/opicalc`. Before listing, use the public repository directly through Composer's VCS repository support.
+
+Create a sandbox key in the [developer portal](https://www.opicalc.com/developers?utm_source=php_sdk&utm_medium=package_referral&utm_campaign=php_sdk#dashboard) and set `OPICALC_API_KEY` in the server environment.
+
+```php
+require 'vendor/autoload.php';
+
+$api = new OpiCalc\Client(getenv('OPICALC_API_KEY'));
+$hits = $api->searchDrugs('amoxicillin');
+$pair = $api->interaction('warfarin', 'aspirin');
+$score = $api->compute('egfr-ckd-epi-2021', [
+    'creatinine_mg_dl' => 1.2, 'age_years' => 58, 'sex' => 'female',
+]);
+```
+
+Other methods include `drug($slug, $fields)`, `screen($drugs)`, `guidelines($query, $country)` and `usage()`. Some endpoints require an eligible plan or credits. Catch `OpiCalc\ApiException` for HTTP status, API code, request ID and retry delay.
+
+Keep keys on the server and use synthetic data for evaluation. A missing interaction match does not establish safety. Independently review clinical results before use in patient care. API access is subject to service terms.
+
+## Tests
+
+Run `php tests/client.php` to test request construction and error handling with a fake transport. No key is required.
+
+[API documentation](https://www.opicalc.com/developers/docs) · [Data handling](https://www.opicalc.com/developers/data-handling) · [Support](mailto:hello@opicalc.com)
